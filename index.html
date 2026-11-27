@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+</head>
+<body>
+  <div id="app" class="app" v-cloak>
+    <button class="tema" @click="dark = !dark" :aria-label="dark ? 'Ativar modo claro' : 'Ativar modo escuro'">{{ dark ? '☀️' : '🌙' }}</button>
+    <form v-if="!name" class="boas-vindas" @submit.prevent="enter">
+      <h1>Bem-vindo(a)!</h1>
+      <label for="nome">Qual é o seu nome?</label>
+      <input id="nome" v-model="typedName" maxlength="30" placeholder="Digite seu nome" autocomplete="given-name" autofocus>
+      <button type="submit" class="entrar" :disabled="!typedName.trim()">Entrar</button>
+    </form>
+
+    <template v-else>
+    <h1 class="saudacao">Oi <span class="nome">{{ name }}</span> 👋</h1>
+    <div class="pagina">
+    <main class="calculadora" aria-label="Calculadora">
+      <header class="topo">
+        <h2 class="titulo">Calculadora</h2>
+      </header>
+
+      <section class="visor" aria-live="polite">
+        <div class="expressao">{{ expression }}</div>
+        <div class="valor" :class="{ erro: error }">{{ error || format(display) }}</div>
+      </section>
+
+      <section class="teclado">
+        <button class="tecla funcao" @click="clear">C</button>
+        <button class="tecla funcao" @click="backspace" aria-label="Apagar último dígito">⌫</button>
+        <button class="tecla funcao" @click="percent">%</button>
+        <button class="tecla operador" :class="{ ativo: operador === '÷' && novoNumero }" @click="operate('÷')">÷</button>
+
+        <button class="tecla" v-for="n in ['7','8','9']" :key="n" @click="digit(n)">{{ n }}</button>
+        <button class="tecla operador" :class="{ ativo: operador === '×' && novoNumero }" @click="operate('×')">×</button>
+
+        <button class="tecla" v-for="n in ['4','5','6']" :key="n" @click="digit(n)">{{ n }}</button>
+        <button class="tecla operador" :class="{ ativo: operador === '−' && novoNumero }" @click="operate('−')">−</button>
+
+        <button class="tecla" v-for="n in ['1','2','3']" :key="n" @click="digit(n)">{{ n }}</button>
+        <button class="tecla operador" :class="{ ativo: operator === '+' && newNumber }" @click="operate('+')">+</button>
+
+        <button class="tecla funcao" @click="squareRoot" aria-label="Raiz quadrada">√</button>
+        <button class="tecla" @click="digit('0')">0</button>
+        <button class="tecla" @click="decimal" aria-label="Vírgula decimal">,</button>
+        <button class="tecla igual" @click="equals">=</button>
+      </section>
+    </main>
+
+    <aside class="historico">
+      <div class="historico-topo">
+        <h2>Histórico</h2>
+        <button v-if="history.length" class="link" @click="history = []">Limpar</button>
+      </div>
+      <p v-if="!history.length" class="vazio">Nenhuma operação ainda.</p>
+      <ul v-else>
+        <li v-for="(item, i) in history" :key="i">
+          <button class="item" @click="useResult(item.result)" title="Usar este resultado">
+            <span class="item-expr">{{ item.expression }} =</span>
+            <span class="item-res">{{ format(item.result) }}</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+    </div>
+    </template>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
