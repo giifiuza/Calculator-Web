@@ -6,7 +6,7 @@ Adaptação para o navegador da calculadora desenvolvida nas aulas de Android, f
 
 ## Como executar
 
-Abra o arquivo `index.html` em qualquer navegador moderno. Não é preciso instalar nada.
+Abra o arquivo `index.html` em qualquer navegador. Não é preciso instalar nada.
 
 ## Estrutura
 
